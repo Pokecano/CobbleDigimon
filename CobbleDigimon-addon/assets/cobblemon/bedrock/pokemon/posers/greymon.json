@@ -1,0 +1,27 @@
+{
+  "portraitScale": 0.5,
+  "portraitTranslation": [0, 1.5, 0],
+  "profileScale": 0.3,
+  "profileTranslation": [0, 1, 0],
+  "head": "head",
+  "rootBone": "greymon",
+  "poses": {
+    "standing": {
+      "poseTypes": ["STAND", "PORTRAIT", "PROFILE", "NONE"],
+      "animations": ["look", "bedrock(greymon, ground_idle)"]
+    },
+    "battle-standing": {
+      "poseTypes": ["STAND"],
+      "isBattle": true,
+      "animations": ["look", "bedrock(greymon, ground_idle)"]
+    },
+    "walking": {
+      "poseTypes": ["WALK"],
+      "animations": ["look", "bedrock(greymon, walk)"]
+    },
+    "sleep": {
+      "poseTypes": ["SLEEP"],
+      "animations": ["bedrock(greymon, ground_idle)"]
+    }
+  }
+}

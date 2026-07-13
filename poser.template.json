@@ -1,0 +1,24 @@
+{
+  "_comment": "Template used by make-poser.ps1. Edit freely. 'anim' lists candidate animation names in priority order - the generator uses the first one your <mon>.animation.json actually has, and skips the whole pose if none exist. Only valid Cobblemon pose types: STAND WALK SLEEP HOVER FLOAT SWIM GLIDE FLY SHOULDER_LEFT SHOULDER_RIGHT OPEN NONE PORTRAIT PROFILE.",
+
+  "framing": {
+    "portraitScale": 0.5,
+    "portraitTranslation": [0, 1.5, 0],
+    "profileScale": 0.3,
+    "profileTranslation": [0, 1.0, 0]
+  },
+
+  "look": true,
+  "headBoneCandidates": ["head"],
+  "faintAnimation": "faint",
+
+  "poses": [
+    { "name": "standing",        "poseTypes": ["STAND", "PORTRAIT", "PROFILE", "NONE"], "isBattle": false, "look": true,  "anim": ["ground_idle", "idle", "stand"] },
+    { "name": "battle-standing", "poseTypes": ["STAND"],                                "isBattle": true,  "look": true,  "anim": ["battle_idle", "ground_idle", "idle"] },
+    { "name": "walking",         "poseTypes": ["WALK"],                                 "isBattle": false, "look": true,  "anim": ["ground_walk", "walk"] },
+    { "name": "sleep",           "poseTypes": ["SLEEP"],                                "isBattle": false, "look": false, "anim": ["sleep", "ground_idle", "idle"] },
+    { "name": "hovering",        "poseTypes": ["HOVER", "FLOAT"],                       "isBattle": false, "look": true,  "anim": ["hover", "float", "float_idle"] },
+    { "name": "flying",          "poseTypes": ["FLY"],                                  "isBattle": false, "look": false, "anim": ["fly", "flying"] },
+    { "name": "swimming",        "poseTypes": ["SWIM"],                                 "isBattle": false, "look": false, "anim": ["swim", "water_swim", "water_idle"] }
+  ]
+}

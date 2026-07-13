@@ -1,0 +1,12 @@
+{
+  "species": "cobblemon:metalgreymon",
+  "order": 0,
+  "variations": [
+    {
+      "aspects": [],
+      "poser": "cobblemon:metalgreymon",
+      "model": "cobblemon:metalgreymon.geo",
+      "texture": "cobblemon:textures/pokemon/metalgreymon/metalgreymon.png"
+    }
+  ]
+}

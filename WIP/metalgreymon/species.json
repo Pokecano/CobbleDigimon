@@ -1,0 +1,124 @@
+{
+  "implemented": true,
+  "nationalPokedexNumber": 10003,
+  "name": "MetalGreymon",
+  "primaryType": "fire",
+  "secondaryType": "steel",
+  "maleRatio": 0.5,
+  "height": 100,
+  "weight": 3000,
+  "pokedex": [
+    "cobblemon.species.metalgreymon.desc"
+  ],
+  "labels": [
+    "digimon",
+    "ultimate"
+  ],
+  "aspects": [],
+  "abilities": [
+    "blaze",
+    "battlearmor",
+    "h:megalauncher"
+  ],
+  "eggGroups": [
+    "monster",
+    "dragon"
+  ],
+  "baseStats": {
+    "hp": 90,
+    "attack": 120,
+    "defence": 95,
+    "special_attack": 95,
+    "special_defence": 70,
+    "speed": 60
+  },
+  "evYield": {
+    "hp": 0,
+    "attack": 2,
+    "defence": 1,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "baseExperienceYield": 240,
+  "experienceGroup": "slow",
+  "catchRate": 45,
+  "eggCycles": 20,
+  "baseFriendship": 50,
+  "baseScale": 1.0,
+  "hitbox": {
+    "width": 2.2,
+    "height": 4.5,
+    "fixed": false
+  },
+  "riding": {
+    "seats": [
+      {
+        "offset": { "x": 0.0, "y": 0.0, "z": 0.0 },
+        "poseOffsets": [
+          { "poseTypes": ["STAND"],          "offset": { "x": 0.0, "y": -1.9, "z": 0.3 } },
+          { "poseTypes": ["WALK"],           "offset": { "x": 0.0, "y": -2.0, "z": 0.1 } },
+          { "poseTypes": ["HOVER", "FLOAT"], "offset": { "x": 0.0, "y": -2.6, "z": 0.1 } },
+          { "poseTypes": ["FLY"],            "offset": { "x": 0.0, "y": -2.3, "z": -0.4 } }
+        ]
+      }
+    ],
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "rideSounds": [],
+        "stats": { "ACCELERATION": "50-70", "SKILL": "20-40", "SPEED": "35-55", "STAMINA": "40-70", "JUMP": "30-50" }
+      },
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "rideSounds": [],
+        "stats": { "ACCELERATION": "50-75", "SKILL": "45-70", "SPEED": "50-75", "STAMINA": "50-80", "JUMP": "45-70" }
+      }
+    }
+  },
+  "moves": [
+    "1:scratch",
+    "1:leer",
+    "1:ember",
+    "1:bite",
+    "1:metalclaw",
+    "16:firefang",
+    "20:scaryface",
+    "24:takedown",
+    "28:slash",
+    "32:flamethrower",
+    "36:gigadestroyer",
+    "40:anchorshot",
+    "44:crunch",
+    "48:dragonclaw",
+    "52:irondefense",
+    "56:fireblast",
+    "60:flareblitz",
+    "tm:protect",
+    "tm:rest",
+    "tm:sleeptalk",
+    "tm:substitute",
+    "tm:sunnyday",
+    "tm:willowisp",
+    "tm:firespin",
+    "tm:flamecharge",
+    "tm:flamethrower",
+    "tm:fireblast",
+    "tm:overheat",
+    "tm:dig",
+    "tm:bulldoze",
+    "tm:brickbreak",
+    "tm:rockslide",
+    "tm:dragonclaw",
+    "tm:metalclaw",
+    "tm:irondefense",
+    "tm:flashcannon",
+    "tm:doubleedge",
+    "tutor:firepunch",
+    "tutor:thunderpunch",
+    "tutor:outrage",
+    "tutor:ironhead"
+  ],
+  "preEvolution": "greymon",
+  "evolutions": []
+}

@@ -1,0 +1,19 @@
+# Generated release archives
+dist/
+*.zip
+
+# Local operating-system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*~
+
+# Local editor configuration
+.idea/
+.vscode/
+

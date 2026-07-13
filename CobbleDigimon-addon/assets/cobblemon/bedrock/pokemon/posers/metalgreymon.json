@@ -1,0 +1,38 @@
+{
+  "portraitScale": 0.5,
+  "portraitTranslation": [0, 1.5, 0],
+  "profileScale": 0.3,
+  "profileTranslation": [0, 1, 0],
+  "head": "head",
+  "rootBone": "metalgreymon",
+  "animations": {
+    "special": "q.bedrock_primary(metalgreymon, special, q.curve(symmetrical_wide))"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": ["STAND", "PORTRAIT", "PROFILE", "NONE"],
+      "animations": ["look", "bedrock(metalgreymon, ground_idle)"]
+    },
+    "battle-standing": {
+      "poseTypes": ["STAND"],
+      "isBattle": true,
+      "animations": ["look", "bedrock(metalgreymon, ground_idle)"]
+    },
+    "walking": {
+      "poseTypes": ["WALK"],
+      "animations": ["look", "bedrock(metalgreymon, walk)"]
+    },
+    "sleep": {
+      "poseTypes": ["SLEEP"],
+      "animations": ["bedrock(metalgreymon, ground_idle)"]
+    },
+    "hovering": {
+      "poseTypes": ["HOVER", "FLOAT"],
+      "animations": ["look", "bedrock(metalgreymon, hover)"]
+    },
+    "flying": {
+      "poseTypes": ["FLY"],
+      "animations": ["bedrock(metalgreymon, fly)"]
+    }
+  }
+}

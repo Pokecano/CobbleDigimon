@@ -1,0 +1,104 @@
+{
+  "implemented": true,
+  "nationalPokedexNumber": 10002,
+  "name": "Greymon",
+  "primaryType": "fire",
+  "maleRatio": 0.5,
+  "height": 60,
+  "weight": 1500,
+  "pokedex": [
+    "cobblemon.species.greymon.desc"
+  ],
+  "labels": [
+    "digimon",
+    "champion"
+  ],
+  "aspects": [],
+  "abilities": [
+    "blaze",
+    "sheerforce",
+    "h:rockhead"
+  ],
+  "eggGroups": [
+    "monster",
+    "dragon"
+  ],
+  "baseStats": {
+    "hp": 70,
+    "attack": 100,
+    "defence": 75,
+    "special_attack": 70,
+    "special_defence": 60,
+    "speed": 55
+  },
+  "evYield": {
+    "hp": 0,
+    "attack": 2,
+    "defence": 0,
+    "special_attack": 0,
+    "special_defence": 0,
+    "speed": 0
+  },
+  "baseExperienceYield": 150,
+  "experienceGroup": "slow",
+  "catchRate": 45,
+  "eggCycles": 20,
+  "baseFriendship": 50.0,
+  "baseScale": 1.0,
+  "hitbox": {
+    "width": 1.8,
+    "height": 3.5,
+    "fixed": false
+  },
+  "moves": [
+    "1:scratch",
+    "1:leer",
+    "1:ember",
+    "1:bite",
+    "16:firefang",
+    "20:scaryface",
+    "24:takedown",
+    "28:slash",
+    "32:flamethrower",
+    "36:crunch",
+    "40:dragonclaw",
+    "44:fireblast",
+    "48:flareblitz",
+    "tm:protect",
+    "tm:rest",
+    "tm:sleeptalk",
+    "tm:substitute",
+    "tm:sunnyday",
+    "tm:willowisp",
+    "tm:firespin",
+    "tm:flamecharge",
+    "tm:flamethrower",
+    "tm:fireblast",
+    "tm:overheat",
+    "tm:dig",
+    "tm:bulldoze",
+    "tm:brickbreak",
+    "tm:rockslide",
+    "tm:dragonclaw",
+    "tm:doubleedge",
+    "tutor:firepunch",
+    "tutor:thunderpunch",
+    "tutor:outrage"
+  ],
+  "preEvolution": "agumon",
+  "evolutions": [
+    {
+      "id": "greymon_metalgreymon",
+      "variant": "level_up",
+      "result": "metalgreymon",
+      "consumeHeldItem": false,
+      "learnableMoves": [],
+      "requirements": [
+        {
+          "variant": "level",
+          "minLevel": 36
+        }
+      ]
+    }
+  ]
+}

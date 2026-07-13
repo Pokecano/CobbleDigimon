@@ -1,0 +1,12 @@
+{
+  "species": "cobblemon:agumon",
+  "order": 0,
+  "variations": [
+    {
+      "aspects": [],
+      "poser": "cobblemon:agumon",
+      "model": "cobblemon:agumon.geo",
+      "texture": "cobblemon:textures/pokemon/agumon/agumon.png"
+    }
+  ]
+}
