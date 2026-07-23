@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111418">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>Digimon Global Total-Budget Calculator</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f4f6f9, #111418);
+      --panel: light-dark(#fff, #1b2026);
+      --panel-2: light-dark(#eef3f8, #242b33);
+      --text: light-dark(#18202a, #edf2f7);
+      --muted: light-dark(#607080, #9ca9b6);
+      --border: light-dark(#d8e0e8, #343e49);
+      --accent: light-dark(#1769aa, #68b5f0);
+      --accent-soft: light-dark(#e2f1fc, #15354d);
+      --warn: light-dark(#8a4b08, #ffc36f);
+      --danger: light-dark(#a53220, #ff907d);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(1180px, calc(100% - 24px)); margin: 24px auto 48px; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 6px; font-size: clamp(1.55rem, 3vw, 2.2rem); }
+    h2 { margin-bottom: 12px; font-size: 1.05rem; }
+    .lead { max-width: 86ch; color: var(--muted); }
+    .panel { margin-top: 16px; padding: 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+    label { display: grid; gap: 5px; color: var(--muted); font-size: .86rem; }
+    input, select, textarea, button { font: inherit; color: var(--text); }
+    input, select, textarea { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel-2); }
+    textarea { min-height: 82px; resize: vertical; }
+    input[type="range"] { min-height: auto; padding: 0; accent-color: var(--accent); }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button { min-height: 38px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel-2); cursor: pointer; }
+    button.primary { border-color: transparent; background: var(--accent); color: light-dark(#fff, #07151f); font-weight: 650; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 10px; }
+    .help { color: var(--muted); font-size: .82rem; }
+    .value { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .message { min-height: 1.4em; margin-top: 8px; color: var(--muted); }
+    .message.error { color: var(--danger); }
+    .message.warning { color: var(--warn); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; }
+    .card { padding: 14px; border-radius: 12px; background: var(--panel-2); }
+    .card .big { margin-top: 3px; font-size: 1.55rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .spread { overflow-wrap: anywhere; font: 750 1.35rem/1.35 ui-monospace, SFMono-Regular, Consolas, monospace !important; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 940px; border-collapse: collapse; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--muted); font-size: .78rem; font-weight: 650; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td input { width: 104px; min-height: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 650; }
+    .bar { width: 100%; height: 8px; margin-top: 5px; overflow: hidden; border-radius: 99px; background: var(--border); }
+    .bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+    details { margin-top: 12px; color: var(--muted); }
+    summary { cursor: pointer; color: var(--text); }
+    code { padding: 1px 5px; border-radius: 5px; background: var(--panel-2); }
+    @media (max-width: 680px) { main { margin-top: 12px; } .panel { padding: 14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <a href="./" style="display:inline-block;margin-bottom:14px;color:var(--accent);text-decoration:none;font-weight:700">← CobbleDigimon Tools</a>
+  <h1>Digimon Global Total-Budget Calculator</h1>
+  <p class="lead">Experimental calculator that separates total power from stat distribution. The BST budget comes from one continuous global curve based on the complete level-1 six-stat total. Stage affects distribution references and the recommended level-99 influence, but it does not directly grant BST. SP is recorded but excluded.</p>
+
+  <section class="panel">
+    <h2>Time Stranger data</h2>
+    <div class="grid">
+      <label>Digimon name<input id="name" value="Greymon"></label>
+      <label>Reference stage
+        <select id="stage">
+          <option value="inTraining1">In-Training I</option><option value="inTraining2">In-Training II</option>
+          <option value="rookie">Rookie</option><option value="champion" selected>Champion</option>
+          <option value="ultimate">Ultimate</option><option value="mega">Mega</option><option value="megaPlus">Mega+</option>
+        </select>
+      </label>
+      <label>Base personality
+        <select id="personality">
+          <option value="">Unknown</option>
+          <option>Adoring</option><option>Devoted</option><option>Tolerant</option><option>Overprotective</option>
+          <option>Zealous</option><option>Brave</option><option>Reckless</option><option selected>Daring</option>
+          <option>Enlightened</option><option>Sly</option><option>Astute</option><option>Strategic</option>
+          <option>Opportunistic</option><option>Friendly</option><option>Sociable</option><option>Compassionate</option>
+        </select>
+      </label>
+    </div>
+    <label style="margin-top:12px">Copied Grindosaur stat row
+      <textarea id="import-row" placeholder="Paste a row with interleaved level-1 and level-99 values: HP, SP, ATK, DEF, INT, SPI, SPD, Total"></textarea>
+    </label>
+    <div class="button-row">
+      <button class="primary" id="import-button" type="button">Import copied row</button>
+      <button id="load-greymon" type="button">Greymon</button>
+      <button id="load-blue" type="button">Greymon Blue</button>
+      <button id="load-lucemon" type="button">Lucemon outlier test</button>
+    </div>
+    <div class="message" id="message" role="status"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Budget and distribution controls</h2>
+    <div class="controls">
+      <label>Personality handling
+        <select id="strip-mode">
+          <option value="specialization" selected>Strip only when more specialized</option>
+          <option value="always">Always strip</option>
+          <option value="never">Never strip</option>
+        </select>
+        <span class="help">The automatic option compares the final stripped and unstripped Pokémon spreads.</span>
+      </label>
+      <label>Level-99 distribution influence <span class="value" id="blend-value">40%</span>
+        <input id="blend" type="range" min="0" max="100" value="40" step="5">
+        <span class="help">Starts at the stage-aware recommendation, but can be fine-tuned freely.</span>
+      </label>
+      <label>Specialization contrast <span class="value" id="contrast-value">1.50×</span>
+        <input id="contrast" type="range" min="0.5" max="2.5" value="1.5" step="0.05">
+      </label>
+      <label>Minimum Pokémon stat
+        <input id="floor" type="number" min="0" max="80" value="20" step="1">
+      </label>
+      <label>BST override <span class="help">0 uses the global anchored budget</span>
+        <input id="bst-override" type="number" min="0" max="900" value="0" step="1">
+      </label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Global anchored BST budget</h2>
+    <div class="cards">
+      <div class="card"><div class="help">L1 six-stat total</div><div class="big" id="source-total">2,286</div></div>
+      <div class="card"><div class="help">Lower anchor</div><div class="big" id="lower-anchor">2,170 → 405</div></div>
+      <div class="card"><div class="help">Upper anchor</div><div class="big" id="upper-anchor">4,588 → 520</div></div>
+      <div class="card"><div class="help">Position between anchors</div><div class="big" id="anchor-progress">5%</div></div>
+      <div class="card"><div class="help">Automatic BST</div><div class="big" id="automatic-bst">411</div></div>
+      <div class="card"><div class="help">Final BST</div><div class="big" id="final-bst">411</div></div>
+    </div>
+    <div class="message" id="budget-message"></div>
+    <details>
+      <summary>How the global curve works</summary>
+      <p>The six-stat total is located between two neighboring global anchors and linearly interpolated. This gives the same BST to the same total regardless of stage. The middle anchors align ordinary Ultimates with three-stage Pokémon and Megas with pseudo-legendaries; the upper anchors reserve 680–780 for exceptional Mega and Mega+ forms.</p>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Distribution output</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Stat</th><th>Level 1</th><th>Observed L99</th><th>Personality removed</th><th>Neutral L99</th><th>L1 relative</th><th>L99 relative</th><th>Pokémon</th></tr></thead>
+      <tbody id="stat-body"></tbody>
+    </table></div>
+    <div class="cards" style="margin-top:14px">
+      <div class="card"><div class="help">Applied L99 influence</div><div class="big" id="blend-display">40%</div></div>
+      <div class="card"><div class="help">Natural spread</div><div class="big spread" id="spread">—</div><div class="help">HP / Atk / Def / SpA / SpD / Spe</div></div>
+      <div class="card"><div class="help">Specialization</div><div class="big" id="specialization">—</div></div>
+      <div class="card"><div class="help">Personality decision</div><div class="big" id="strip-decision">—</div></div>
+    </div>
+    <div class="button-row"><button class="primary" id="download" type="button">Download result JSON</button></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const keys = ['hp', 'atk', 'def', 'int', 'spi', 'spd'];
+  const labels = { hp:'HP', atk:'Attack', def:'Defense', int:'Sp. Atk', spi:'Sp. Def', spd:'Speed' };
+  const pokemonKeys = { hp:'hp', atk:'attack', def:'defence', int:'special_attack', spi:'special_defence', spd:'speed' };
+  const stageLabels = { inTraining1:'In-Training I', inTraining2:'In-Training II', rookie:'Rookie', champion:'Champion', ultimate:'Ultimate', mega:'Mega', megaPlus:'Mega+' };
+  const stageMedians = {
+    inTraining1:{hp:329,atk:125,def:105,int:130,spi:110,spd:135},
+    inTraining2:{hp:385,atk:150,def:130,int:165,spi:125,spd:140},
+    rookie:{hp:560,atk:245,def:195,int:205,spi:180,spd:205},
+    champion:{hp:770,atk:315,def:275,int:270,spi:265,spd:275},
+    ultimate:{hp:1288,atk:720,def:630,int:695,spi:615,spd:595},
+    mega:{hp:1645,atk:1000,def:760,int:920,spi:780,spd:790},
+    megaPlus:{hp:2212,atk:1430,def:1000,int:1165,spi:930,spd:1020}
+  };
+  const stageBlend = { inTraining1:.20, inTraining2:.25, rookie:.35, champion:.40, ultimate:.60, mega:.75, megaPlus:.80 };
+  const bstAnchors = [
+    {total:934,bst:120},
+    {total:1095,bst:210},
+    {total:1590,bst:300},
+    {total:2170,bst:405},
+    {total:4588,bst:520},
+    {total:5957,bst:600},
+    {total:7046,bst:680},
+    {total:8306,bst:780}
+  ];
+  const floorCaps = { inTraining1:10, inTraining2:15 };
+  const level99Maxima = { hp:4868, atk:3127, def:3361, int:3084, spi:2159, spd:2196 };
+  const personalityBonuses = {
+    Adoring:{spi:4,def:2}, Devoted:{spi:3,int:2}, Tolerant:{spi:3,sp:4}, Overprotective:{spi:3,hp:4},
+    Zealous:{atk:2,spd:3}, Brave:{atk:3,sp:2}, Reckless:{atk:2,hp:4}, Daring:{atk:2,def:3},
+    Enlightened:{int:2,sp:4}, Sly:{int:2,hp:4}, Astute:{int:3,spd:2}, Strategic:{int:2,spi:3},
+    Opportunistic:{def:3,spi:3}, Friendly:{def:3,atk:3}, Sociable:{def:3,sp:4}, Compassionate:{def:4,hp:2}
+  };
+  const examples = {
+    greymon:{name:'Greymon',stage:'champion',personality:'Daring',sp1:304,sp99:1135,l1:{hp:896,atk:425,def:300,int:155,spi:235,spd:275},l99:{hp:2299,atk:1389,def:1098,int:723,spi:670,spd:808}},
+    blue:{name:'Greymon Blue',stage:'champion',personality:'Reckless',sp1:304,sp99:1135,l1:{hp:965,atk:450,def:300,int:125,spi:220,spd:250},l99:{hp:2760,atk:1414,def:804,int:693,spi:655,spd:783}},
+    lucemon:{name:'Lucemon',stage:'rookie',personality:'Enlightened',sp1:808,sp99:null,l1:{hp:1141,atk:310,def:305,int:1100,spi:1020,spd:515},l99:{hp:0,atk:0,def:0,int:0,spi:0,spd:0}}
+  };
+  let importedSp1 = 0, importedSp99 = null, latest = null;
+  const $ = id => document.getElementById(id);
+  const num = id => { const value=Number($(id).value); return Number.isFinite(value)&&value>=0?value:0; };
+
+  function buildRows() {
+    $('stat-body').innerHTML = keys.map(key => `<tr><td>${labels[key]}</td>
+      <td><input id="l1-${key}" class="stat-input" type="number" min="0" step="1"></td>
+      <td><input id="l99-${key}" class="stat-input" type="number" min="0" step="1"></td>
+      <td id="removed-${key}">0</td><td id="neutral-${key}">—</td>
+      <td id="rel1-${key}">—</td><td id="rel99-${key}">—</td>
+      <td><span class="badge" id="out-${key}">—</span><div class="bar"><span id="bar-${key}"></span></div></td></tr>`).join('');
+    document.querySelectorAll('.stat-input').forEach(input => input.addEventListener('input', update));
+  }
+  function apportion(exact,target) {
+    const out=exact.map(Math.floor); let remaining=target-out.reduce((a,b)=>a+b,0);
+    const order=exact.map((value,index)=>({index,fraction:value-Math.floor(value)})).sort((a,b)=>b.fraction-a.fraction||a.index-b.index);
+    for(let i=0;i<remaining;i++) out[order[i%order.length].index]++;
+    return out;
+  }
+  function globalBudget(total) {
+    let lower=bstAnchors[0], upper=bstAnchors[1];
+    if(total>=bstAnchors[bstAnchors.length-1].total) {
+      lower=bstAnchors[bstAnchors.length-2]; upper=bstAnchors[bstAnchors.length-1];
+    } else if(total>bstAnchors[0].total) {
+      for(let i=0;i<bstAnchors.length-1;i++) {
+        if(total<=bstAnchors[i+1].total) { lower=bstAnchors[i]; upper=bstAnchors[i+1]; break; }
+      }
+    }
+    const progress=(total-lower.total)/(upper.total-lower.total);
+    const exact=lower.bst+progress*(upper.bst-lower.bst);
+    return {lower,upper,progress,exact,bst:Math.max(6,Math.round(exact))};
+  }
+  function distribution(l1,l99,stage,bst,strip) {
+    const personality=$('personality').value, rates=personalityBonuses[personality]||{}, complete=keys.every(key=>l99[key]>0);
+    const removed={}, neutral={}, scores=[], requestedBlend=num('blend')/100, blend=complete?requestedBlend:0;
+    keys.forEach(key=>{
+      removed[key]=strip?(rates[key]||0)*98:0;
+      neutral[key]=complete?Math.max(l1[key],l99[key]-removed[key]):0;
+      const rel1=Math.max(l1[key]/stageMedians[stage][key],.01);
+      const rel99=complete?Math.max(neutral[key]/level99Maxima[key],.01):rel1;
+      scores.push((1-blend)*Math.log(rel1)+blend*Math.log(rel99));
+    });
+    const average=scores.reduce((a,b)=>a+b,0)/scores.length, contrast=num('contrast');
+    const weights=scores.map(score=>Math.exp(contrast*(score-average))), weightSum=weights.reduce((a,b)=>a+b,0);
+    const requestedFloor=Math.floor(num('floor')), maxFloor=Math.max(0,Math.floor((bst-keys.length)/keys.length));
+    const floor=Math.min(requestedFloor,maxFloor,floorCaps[stage]??requestedFloor), pool=Math.max(0,bst-floor*keys.length);
+    const exact=weights.map(weight=>floor+pool*weight/weightSum), output=apportion(exact,bst);
+    return {output,removed,neutral,blend,floor,specialization:Math.max(...output)-Math.min(...output)};
+  }
+  function update() {
+    const stage=$('stage').value;
+    const l1=Object.fromEntries(keys.map(key=>[key,num(`l1-${key}`)])), l99=Object.fromEntries(keys.map(key=>[key,num(`l99-${key}`)]));
+    const total=keys.reduce((sum,key)=>sum+l1[key],0), budget=globalBudget(total), automaticBst=budget.bst;
+    const override=Math.floor(num('bst-override')), bst=override>0?override:automaticBst;
+    const plain=distribution(l1,l99,stage,bst,false), stripped=distribution(l1,l99,stage,bst,true), mode=$('strip-mode').value;
+    const useStrip=mode==='always'||(mode==='specialization'&&stripped.specialization>plain.specialization);
+    const chosen=useStrip?stripped:plain;
+    $('blend-value').textContent=`${Math.round(num('blend'))}%`; $('contrast-value').textContent=`${num('contrast').toFixed(2)}×`;
+    $('source-total').textContent=total.toLocaleString();
+    $('lower-anchor').textContent=`${budget.lower.total.toLocaleString()} → ${budget.lower.bst}`;
+    $('upper-anchor').textContent=`${budget.upper.total.toLocaleString()} → ${budget.upper.bst}`;
+    $('anchor-progress').textContent=`${Math.round(budget.progress*100)}%`;
+    $('automatic-bst').textContent=automaticBst; $('final-bst').textContent=bst;
+    $('blend-display').textContent=`${Math.round(chosen.blend*100)}%`; $('spread').textContent=chosen.output.join('/');
+    $('specialization').textContent=chosen.specialization; $('strip-decision').textContent=useStrip?'Stripped':'Kept';
+    const below=total<bstAnchors[0].total, above=total>bstAnchors[bstAnchors.length-1].total;
+    $('budget-message').className=`message${below||above?' warning':''}`;
+    $('budget-message').textContent=below||above
+      ? `This total lies ${below?'below':'above'} the tested anchor range, so the nearest segment is being extrapolated without a hard BST cap.`
+      : `Interpolated between ${budget.lower.total.toLocaleString()} → ${budget.lower.bst} BST and ${budget.upper.total.toLocaleString()} → ${budget.upper.bst} BST.`;
+    keys.forEach((key,index)=>{
+      const rel1=l1[key]/stageMedians[stage][key], rel99=chosen.neutral[key]>0?chosen.neutral[key]/level99Maxima[key]:null;
+      $(`removed-${key}`).textContent=chosen.removed[key]?`−${chosen.removed[key]}`:'0';
+      $(`neutral-${key}`).textContent=chosen.neutral[key]>0?chosen.neutral[key].toLocaleString():'—';
+      $(`rel1-${key}`).textContent=`${rel1.toFixed(2)}×`; $(`rel99-${key}`).textContent=rel99==null?'Unavailable':`${rel99.toFixed(2)}×`;
+      $(`out-${key}`).textContent=chosen.output[index]; $(`bar-${key}`).style.width=`${Math.min(100,chosen.output[index]/1.8)}%`;
+    });
+    latest={name:$('name').value.trim()||'Digimon',stage:stageLabels[stage],personality:$('personality').value||null,
+      source:{level1:{...l1,sp:importedSp1},observedLevel99:{...l99,sp:importedSp99}},
+      budget:{method:'global-piecewise-total-anchors',sourceSixStatTotal:total,anchors:bstAnchors,lowerAnchor:budget.lower,upperAnchor:budget.upper,interpolationProgress:budget.progress,exactBst:budget.exact,automaticBst,override:override||null,bst},
+      distribution:{level99DistributionInfluence:chosen.blend,requestedLevel99DistributionInfluence:num('blend')/100,stageDefaultLevel99Influence:stageBlend[stage],contrast:num('contrast'),personalityMode:mode,personalityStripped:useStrip,removed:chosen.removed,neutralLevel99:chosen.neutral,statFloor:chosen.floor,specialization:chosen.specialization},
+      pokemonStats:Object.fromEntries(keys.map((key,index)=>[pokemonKeys[key],chosen.output[index]]))};
+  }
+  function loadExample(example,message) {
+    $('name').value=example.name; $('stage').value=example.stage; $('blend').value=Math.round(stageBlend[example.stage]*100);
+    $('personality').value=example.personality; importedSp1=example.sp1; importedSp99=example.sp99;
+    keys.forEach(key=>{ $(`l1-${key}`).value=example.l1[key]; $(`l99-${key}`).value=example.l99[key]||''; });
+    $('message').className='message'; $('message').textContent=message; update();
+  }
+  function detectStage(text) {
+    const match=text.match(/\b(In-Training II|In-Training I|Mega\s*\+|Mega|Ultimate|Champion|Rookie)\b/i); if(!match)return null;
+    const value=match[1].toLowerCase().replace(/\s+/g,''); if(value==='in-trainingi')return'inTraining1'; if(value==='in-trainingii')return'inTraining2'; return value==='mega+'?'megaPlus':value;
+  }
+  function importRow() {
+    const text=$('import-row').value.trim(), values=(text.match(/\b\d[\d,]*\b/g)||[]).map(value=>Number(value.replace(/,/g,'')));
+    let l1Row=null,l99Row=null;
+    if(values.length>=16){const paired=values.slice(-16),even=paired.filter((_,i)=>i%2===0),odd=paired.filter((_,i)=>i%2===1);if(even.slice(0,7).reduce((a,b)=>a+b,0)===even[7]&&odd.slice(0,7).reduce((a,b)=>a+b,0)===odd[7]){l1Row=even;l99Row=odd;}}
+    if(!l1Row&&values.length>=8){const single=values.slice(-8);if(single.slice(0,7).reduce((a,b)=>a+b,0)===single[7])l1Row=single;}
+    if(!l1Row){$('message').className='message error';$('message').textContent='Could not find a valid stat row.';return;}
+    const order=['hp','sp','atk','def','int','spi','spd']; keys.forEach(key=>{$(`l1-${key}`).value=l1Row[order.indexOf(key)];$(`l99-${key}`).value=l99Row?l99Row[order.indexOf(key)]:'';});
+    importedSp1=l1Row[1]; importedSp99=l99Row?l99Row[1]:null; const stage=detectStage(text); if(stage){$('stage').value=stage;$('blend').value=Math.round(stageBlend[stage]*100);}
+    const personality=Object.keys(personalityBonuses).find(value=>new RegExp(`\\b${value}\\b`,'i').test(text)); if(personality)$('personality').value=personality;
+    const stageMatch=text.match(/\b(In-Training II|In-Training I|Mega\s*\+|Mega|Ultimate|Champion|Rookie)\b/i), possibleName=stageMatch?text.slice(0,stageMatch.index).trim():''; if(possibleName&&possibleName.length<80)$('name').value=possibleName;
+    $('message').className='message';$('message').textContent=l99Row?'Imported level-1 and level-99 values.':'Imported level-1 values; the distribution currently uses level 1 only.';update();
+  }
+  function download(){if(!latest)return;const blob=new Blob([JSON.stringify(latest,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`${latest.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'digimon'}-global-total-stats.json`;link.click();URL.revokeObjectURL(url);}
+
+  buildRows(); loadExample(examples.greymon,'Loaded Greymon. Compare it with Greymon Blue to test the new budget.');
+  ['name','personality','strip-mode','blend','contrast','floor','bst-override'].forEach(id=>$(id).addEventListener('input',update));
+  $('stage').addEventListener('input',()=>{$('blend').value=Math.round(stageBlend[$('stage').value]*100);update();});
+  $('import-button').addEventListener('click',importRow); $('load-greymon').addEventListener('click',()=>loadExample(examples.greymon,'Loaded Greymon.'));
+  $('load-blue').addEventListener('click',()=>loadExample(examples.blue,'Loaded Greymon Blue.'));
+  $('load-lucemon').addEventListener('click',()=>loadExample(examples.lucemon,'Loaded Lucemon level 1. Its level-99 distribution is unavailable, but the global BST curve is active.'));
+  $('download').addEventListener('click',download);
+})();
+</script>
+<script src="./pwa.js"></script>
+</body>
+</html>

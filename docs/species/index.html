@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101318">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <title>CobbleDigimon Species File Creator</title>
+  <style>
+    :root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#101318);--panel:light-dark(#fff,#1a2027);--panel2:light-dark(#edf3f8,#242c35);--text:light-dark(#17212b,#edf3f8);--muted:light-dark(#607181,#9eacb9);--border:light-dark(#d5dfe8,#35414d);--accent:light-dark(#176baa,#69b9f2);--good:light-dark(#167548,#65d49d);--warn:light-dark(#8d5900,#ffc765);--bad:light-dark(#a33125,#ff9385);--direct:light-dark(#dceeff,#173b55);--synergy:light-dark(#e8e0ff,#342a55)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(1240px,calc(100% - 24px));margin:24px auto 56px}h1,h2,h3,p{margin-top:0}h1{margin-bottom:6px;font-size:clamp(1.55rem,3vw,2.25rem)}h2{font-size:1.08rem}h3{font-size:.98rem}.lead,.help{color:var(--muted)}.panel{margin-top:16px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.wide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.stats{display:grid;grid-template-columns:repeat(6,minmax(80px,1fr));gap:9px}.two-column{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(380px,1.2fr);gap:16px}label{display:grid;gap:5px;color:var(--muted);font-size:.86rem}input,select,textarea,button{font:inherit;color:var(--text)}input,select,textarea{width:100%;min-height:38px;padding:7px 10px;border:1px solid var(--border);border-radius:9px;background:var(--panel2)}input[type=checkbox]{width:auto;min-height:auto;accent-color:var(--accent)}textarea{min-height:92px;resize:vertical}button{min-height:36px;padding:7px 11px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);cursor:pointer}button:hover{border-color:var(--accent)}button.primary{border-color:transparent;background:var(--accent);color:light-dark(#fff,#07141f);font-weight:700}button.danger{color:var(--bad)}button:disabled{opacity:.5;cursor:not-allowed}.button-row,.inline{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.button-row{margin-top:11px}.status{padding:10px 12px;border-radius:10px;background:var(--panel2);color:var(--muted)}.status.good{color:var(--good)}.status.warn{color:var(--warn)}.status.bad{color:var(--bad)}.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:99px;background:var(--panel2);font-size:.76rem;font-weight:700}.badge.direct{background:var(--direct);color:var(--accent)}.badge.synergy,.badge.strategic,.badge.conditional{background:var(--synergy);color:light-dark(#6748a5,#c6b1ff)}.catalog,.selected-list{display:grid;gap:8px;max-height:600px;overflow:auto;padding-right:4px}.move-card{padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--panel2)}.move-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.move-name{font-weight:750}.move-meta,.interaction-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.description{margin-top:6px;color:var(--muted);font-size:.84rem}.selected-row{display:grid;grid-template-columns:minmax(150px,1fr) 105px 72px auto;gap:8px;align-items:start;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--panel2)}.selected-row .interaction-list{grid-column:1/-1;margin-top:0}.ability-card{margin-top:8px;padding:9px;border-radius:9px;background:var(--panel2)}.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}.summary-card{padding:12px;border-radius:10px;background:var(--panel2)}.summary-card strong{display:block;font-size:1.25rem}.weight-preview{margin-top:12px;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--panel2)}.weight-preview table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.84rem}.weight-preview th,.weight-preview td{padding:5px 8px;border-top:1px solid var(--border);text-align:left}.weight-preview th:last-child,.weight-preview td:last-child{text-align:right}.weight-preview .current-weight{color:var(--accent);font-weight:750}pre{max-height:620px;overflow:auto;margin:0;padding:14px;border-radius:10px;background:light-dark(#17212b,#0b0e12);color:#e8f0f7;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.validation{margin:0;padding-left:20px}.validation li{margin:3px 0}.validation .error{color:var(--bad)}.validation .warning{color:var(--warn)}details{margin-top:12px}summary{cursor:pointer;font-weight:650}.check-label{display:flex;gap:8px;align-items:center;color:var(--text)}@media(max-width:900px){.two-column{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){main{margin-top:12px}.panel{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.selected-row{grid-template-columns:1fr 1fr}.selected-row .move-title,.selected-row .interaction-list{grid-column:1/-1}}
+  </style>
+</head>
+<body>
+<main>
+  <a href="../" style="display:inline-block;margin-bottom:14px;color:var(--accent);text-decoration:none;font-weight:700">← CobbleDigimon Tools</a>
+  <h1>CobbleDigimon Species File Creator</h1>
+  <p class="lead">Import a calculator result, choose battle content from Cobblemon's bundled Showdown catalogue, inspect move–ability interactions, and download a validated <code>species.json</code>.</p>
+
+  <section class="panel">
+    <h2>Start or import</h2>
+    <div id="catalog-status" class="status">Loading catalogue…</div>
+    <div class="button-row">
+      <label><span>Calculator result JSON</span><input id="calculator-file" type="file" accept=".json,application/json"></label>
+      <label><span>Existing species.json</span><input id="species-file" type="file" accept=".json,application/json"></label>
+      <button id="reset" type="button">Reset form</button>
+    </div>
+    <div id="import-status" class="status" style="margin-top:10px">No file imported yet.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Identity and physical data</h2>
+    <div class="grid">
+      <label>National Pokédex number<input id="dex-number" type="number" min="1" step="1" value="10000"></label>
+      <label>Species name<input id="species-name" value="Digimon"></label>
+      <label>Resource ID<input id="species-id" value="digimon" placeholder="greymon_b"></label>
+      <label>Evolution stage<select id="stage"><option>In-Training I</option><option>In-Training II</option><option selected>Rookie</option><option>Champion</option><option>Ultimate</option><option>Mega</option><option>Mega+</option></select></label>
+      <label>Primary type<select id="primary-type"></select></label>
+      <label>Secondary type<select id="secondary-type"></select></label>
+      <label>Male ratio<input id="male-ratio" type="number" min="-1" max="1" step="0.01" value="0.5"></label>
+      <label>Height<input id="height" type="number" min="0" step="1" value="10"></label>
+      <label>Weight<input id="weight" type="number" min="0" step="1" value="100"></label>
+      <label>Base scale<input id="base-scale" type="number" min="0.01" step="0.05" value="1"></label>
+      <label>Hitbox width<input id="hitbox-width" type="number" min="0.1" step="0.1" value="0.8"></label>
+      <label>Hitbox height<input id="hitbox-height" type="number" min="0.1" step="0.1" value="1.4"></label>
+      <label class="check-label"><input id="implemented" type="checkbox" checked> Implemented</label>
+    </div>
+    <div id="weight-preview" class="weight-preview" aria-live="polite"></div>
+    <label style="margin-top:12px">Pokédex description<textarea id="description" placeholder="Description used in the localization entry."></textarea></label>
+  </section>
+
+  <section class="panel">
+    <h2>Calculator stats</h2>
+    <div class="stats" id="stat-inputs"></div>
+    <div class="summary-cards" style="margin-top:12px"><div class="summary-card"><span class="help">BST</span><strong id="bst">0</strong></div><div class="summary-card"><span class="help">Imported method</span><strong id="stat-source">Manual</strong></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Abilities</h2>
+    <p class="help">Enter an ability name or ID from the catalogue. The hidden slot is written with Cobblemon's <code>h:</code> prefix.</p>
+    <div class="grid">
+      <label>Ability 1<input id="ability-1" list="ability-list" placeholder="e.g. blaze"></label>
+      <label>Ability 2<input id="ability-2" list="ability-list" placeholder="Optional"></label>
+      <label>Hidden ability<input id="ability-hidden" list="ability-list" placeholder="Optional"></label>
+    </div>
+    <datalist id="ability-list"></datalist>
+    <div id="ability-details"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Moves and interactions</h2>
+    <p class="help">Markers indicate rules we can verify from move properties. “Conditional” and “synergy” markers depend on battle circumstances; unmarked combinations may still have strategic value.</p>
+    <div class="two-column">
+      <div>
+        <h3>Move catalogue</h3>
+        <div class="grid">
+          <label>Search<input id="move-search" placeholder="Name, ID, description, or flag"></label>
+          <label>Type<select id="move-type-filter"></select></label>
+          <label>Category<select id="move-category-filter"><option value="">All categories</option><option>Physical</option><option>Special</option><option>Status</option></select></label>
+        </div>
+        <label class="check-label" style="margin:10px 0"><input id="standard-only" type="checkbox" checked> Hide past and nonstandard moves</label>
+        <div class="help" id="move-count"></div>
+        <div id="move-catalog" class="catalog" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <div class="inline" style="justify-content:space-between"><h3 style="margin:0">Selected learnset</h3><div class="inline"><label class="check-label"><input id="auto-sort-moves" type="checkbox" checked> Automatically order</label><button id="clear-moves" type="button">Clear moves</button></div></div>
+        <div id="selected-moves" class="selected-list" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Species defaults</h2>
+    <div class="wide-grid">
+      <div>
+        <h3>Progression</h3>
+        <div class="grid">
+          <label>Base experience yield<input id="experience" type="number" min="0" step="1" value="60"></label>
+          <label>Experience group<select id="experience-group"><option>erratic</option><option>fast</option><option>medium_fast</option><option>medium_slow</option><option selected>slow</option><option>fluctuating</option></select></label>
+          <label>Catch rate<input id="catch-rate" type="number" min="0" max="255" step="1" value="45"></label>
+          <label>Egg cycles<input id="egg-cycles" type="number" min="1" step="1" value="20"></label>
+          <label>Base friendship<input id="friendship" type="number" min="0" step="1" value="50"></label>
+          <label>Egg groups<input id="egg-groups" value="monster" placeholder="monster, dragon"></label>
+        </div>
+      </div>
+      <div>
+        <div class="inline" style="justify-content:space-between"><h3 style="margin:0">EV yield</h3><button id="suggest-ev" type="button">Suggest from stats</button></div>
+        <div class="stats" id="ev-inputs" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <details>
+      <summary>Evolution data</summary>
+      <label style="margin-top:12px">Evolutions JSON array<textarea id="evolutions">[]</textarea></label>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Riding</h2>
+    <label class="check-label"><input id="rideable" type="checkbox"> This Digimon can be ridden</label>
+    <p class="help" style="margin-top:8px">Seats use model locators. Create matching locator names such as <code>seat_1</code> in the model.</p>
+    <div id="ride-builder" hidden>
+      <div class="wide-grid">
+        <div>
+          <div class="inline" style="justify-content:space-between"><h3 style="margin:0">Seat locators</h3><button id="add-seat" type="button">Add seat</button></div>
+          <div id="ride-seats" class="selected-list" style="margin-top:10px;max-height:280px"></div>
+        </div>
+        <div>
+          <h3>Movement styles</h3>
+          <p class="help">Enable any combination of land, liquid, and air riding. Every stat uses a minimum–maximum range from 0 to 100.</p>
+        </div>
+      </div>
+      <div id="ride-behaviours" class="wide-grid" style="margin-top:14px"></div>
+      <details>
+        <summary>Advanced riding properties</summary>
+        <label style="margin-top:10px">Additional riding JSON object<textarea id="riding-extra" placeholder='Optional properties merged into the generated riding object.'>{}</textarea></label>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Validation and output</h2>
+    <div class="two-column">
+      <div>
+        <ul id="validation" class="validation"></ul>
+        <div class="button-row"><button id="choose-save-folder" type="button">Choose save folder</button><button id="clear-save-folder" type="button" hidden>Use Downloads instead</button></div>
+        <div id="save-folder-status" class="status" style="margin-top:10px">No save folder selected. Files will use your browser's Downloads folder.</div>
+        <div class="button-row"><button id="download-species" class="primary" type="button">Save species JSON</button><button id="download-locale" type="button">Save localization JSON</button></div>
+      </div>
+      <pre id="preview"></pre>
+    </div>
+  </section>
+</main>
+
+<script src="catalog/cobblemon-1.7.3-catalog.js"></script>
+<script src="interaction-rules.js"></script>
+<script>
+(() => {
+  const catalog=window.COBBLEDIGIMON_CATALOG||{metadata:{},moves:{},abilities:{}}, rules=window.COBBLEDIGIMON_INTERACTION_RULES||[];
+  const types=['Bug','Dark','Dragon','Electric','Fairy','Fighting','Fire','Flying','Ghost','Grass','Ground','Ice','Normal','Poison','Psychic','Rock','Steel','Water'];
+  const statDefs=[['hp','HP'],['attack','Attack'],['defence','Defense'],['special_attack','Sp. Atk'],['special_defence','Sp. Def'],['speed','Speed']];
+  const stageLabels={'In-Training I':'in_training_i','In-Training II':'in_training_ii','Rookie':'rookie','Champion':'champion','Ultimate':'ultimate','Mega':'mega','Mega+':'mega_plus'};
+  const rideStats=['ACCELERATION','SKILL','SPEED','STAMINA','JUMP'];
+  const rideModes={
+    LAND:{label:'Land',styles:{'cobblemon:land/horse':'Standard / horse','cobblemon:land/vehicle':'Vehicle'},defaults:{ACCELERATION:[40,65],SKILL:[30,55],SPEED:[35,60],STAMINA:[40,70],JUMP:[25,45]}},
+    LIQUID:{label:'Liquid',styles:{'cobblemon:liquid/boat':'Boat','cobblemon:liquid/submarine':'Submarine','cobblemon:liquid/dolphin':'Dolphin'},defaults:{ACCELERATION:[45,65],SKILL:[40,65],SPEED:[30,55],STAMINA:[40,70],JUMP:[25,45]}},
+    AIR:{label:'Air',styles:{'cobblemon:air/bird':'Bird','cobblemon:air/glider':'Glider','cobblemon:air/jet':'Jet','cobblemon:air/hover':'Hover','cobblemon:air/rocket':'Rocket'},defaults:{ACCELERATION:[50,75],SKILL:[45,70],SPEED:[50,75],STAMINA:[50,80],JUMP:[45,70]}}
+  };
+  const state={moves:[],rideSeats:['seat_1'],ridingImportNotes:[],statSource:'Manual',latest:null,valid:false,saveDirectory:null,desktopFolder:null,desktopMode:location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)};
+  const $=id=>document.getElementById(id), number=id=>Number($(id).value)||0, toId=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const abilityByName=new Map(Object.values(catalog.abilities).map(item=>[item.name.toLowerCase(),item.id]));
+
+  function setup() {
+    const status=$('catalog-status'), metadata=catalog.metadata||{};
+    if(Object.keys(catalog.moves).length) { status.className='status good'; status.textContent=`Loaded ${metadata.moveCount||Object.keys(catalog.moves).length} moves and ${metadata.abilityCount||Object.keys(catalog.abilities).length} abilities from Cobblemon ${metadata.cobblemonVersion||'catalogue'}.`; }
+    else { status.className='status bad'; status.textContent='The catalogue file could not be loaded. Keep the catalog folder beside this creator.'; }
+    const typeOptions=types.map(type=>`<option>${type}</option>`).join('');
+    $('primary-type').innerHTML=typeOptions; $('primary-type').value='Normal';
+    $('secondary-type').innerHTML=`<option value="">None</option>${typeOptions}`;
+    $('move-type-filter').innerHTML=`<option value="">All types</option>${typeOptions}`;
+    statDefs.forEach(([key,label])=>{const wrapper=document.createElement('label');wrapper.textContent=label;const input=document.createElement('input');input.id=`stat-${key}`;input.type='number';input.min='1';input.step='1';input.value='50';wrapper.append(input);$('stat-inputs').append(wrapper);const ev=wrapper.cloneNode(true);ev.querySelector('input').id=`ev-${key}`;ev.querySelector('input').min='0';ev.querySelector('input').max='3';ev.querySelector('input').value='0';$('ev-inputs').append(ev)});
+    setupRidingControls();
+    const abilityList=$('ability-list'); Object.values(catalog.abilities).forEach(ability=>{const option=document.createElement('option');option.value=ability.name;option.label=ability.id;abilityList.append(option)});
+    document.querySelectorAll('input,select,textarea').forEach(input=>{if(!['calculator-file','species-file','move-search','move-type-filter','move-category-filter','standard-only'].includes(input.id))input.addEventListener('input',update)});
+    ['ability-1','ability-2','ability-hidden','primary-type','secondary-type'].forEach(id=>$(id).addEventListener('input',()=>{renderAbilities();renderMoves();update()}));
+    ['move-search','move-type-filter','move-category-filter','standard-only'].forEach(id=>$(id).addEventListener('input',renderCatalog));
+    $('calculator-file').addEventListener('change',event=>importFile(event,'calculator')); $('species-file').addEventListener('change',event=>importFile(event,'species'));
+    $('reset').addEventListener('click',reset); $('clear-moves').addEventListener('click',()=>{state.moves=[];renderMoves();update()}); $('suggest-ev').addEventListener('click',suggestEv);
+    $('auto-sort-moves').addEventListener('input',()=>{sortMoves();renderMoves();update()});
+    $('rideable').addEventListener('input',()=>{if($('rideable').checked&&!Object.keys(rideModes).some(mode=>$(`ride-${mode.toLowerCase()}-enabled`).checked))$('ride-land-enabled').checked=true;renderRidingVisibility();update()}); $('add-seat').addEventListener('click',()=>{state.rideSeats.push(`seat_${state.rideSeats.length+1}`);renderRideSeats();update()});
+    $('choose-save-folder').addEventListener('click',chooseSaveFolder); $('clear-save-folder').addEventListener('click',clearSaveFolder);
+    $('download-species').addEventListener('click',()=>saveJson(`${resourceId()||'species'}.json`,state.latest));
+    $('download-locale').addEventListener('click',()=>saveJson(`${resourceId()||'species'}-en_us.json`,localization()));
+    if(state.desktopMode)connectDesktopHelper();else if(!('showDirectoryPicker' in window)){$('choose-save-folder').disabled=true;$('save-folder-status').className='status warn';$('save-folder-status').textContent='This browser cannot save directly to a chosen folder. Use the desktop launcher or save through Downloads.'}
+    renderCatalog();renderMoves();renderAbilities();renderRideSeats();renderRidingVisibility();update();
+  }
+
+  function setupRidingControls() {
+    const container=$('ride-behaviours');
+    Object.entries(rideModes).forEach(([mode,config])=>{
+      const lower=mode.toLowerCase(),card=document.createElement('div');card.className='move-card';
+      const enabledLabel=document.createElement('label');enabledLabel.className='check-label';
+      const enabled=document.createElement('input');enabled.type='checkbox';enabled.id=`ride-${lower}-enabled`;enabledLabel.append(enabled,document.createTextNode(` Enable ${config.label.toLowerCase()} riding`));card.append(enabledLabel);
+      const styleLabel=document.createElement('label');styleLabel.style.marginTop='10px';styleLabel.append(document.createTextNode('Riding style'));
+      const style=document.createElement('select');style.id=`ride-${lower}-style`;Object.entries(config.styles).forEach(([key,label])=>{const option=document.createElement('option');option.value=key;option.textContent=label;style.append(option)});styleLabel.append(style);card.append(styleLabel);
+      const stats=document.createElement('div');stats.className='grid';stats.style.marginTop='10px';
+      rideStats.forEach(stat=>{const [minimum,maximum]=config.defaults[stat],statLabel=stat.charAt(0)+stat.slice(1).toLowerCase(),label=document.createElement('label');label.textContent=statLabel;const pair=document.createElement('div');pair.className='inline';pair.style.flexWrap='nowrap';const min=document.createElement('input');min.id=`ride-${lower}-${stat.toLowerCase()}-min`;min.type='number';min.min='0';min.max='100';min.step='1';min.value=minimum;min.title='Minimum';min.setAttribute('aria-label',`${config.label} ${statLabel} minimum`);const max=document.createElement('input');max.id=`ride-${lower}-${stat.toLowerCase()}-max`;max.type='number';max.min='0';max.max='100';max.step='1';max.value=maximum;max.title='Maximum';max.setAttribute('aria-label',`${config.label} ${statLabel} maximum`);pair.append(min,max);label.append(pair);stats.append(label)});card.append(stats);
+      const soundsLabel=document.createElement('label');soundsLabel.style.marginTop='10px';soundsLabel.append(document.createTextNode('Ride sound IDs'));const sounds=document.createElement('input');sounds.id=`ride-${lower}-sounds`;sounds.placeholder='Optional, comma-separated';soundsLabel.append(sounds);card.append(soundsLabel);
+      enabled.addEventListener('input',()=>{renderRideMode(mode);update()});container.append(card);
+    });
+  }
+  function renderRidingVisibility() { $('ride-builder').hidden=!$('rideable').checked;Object.keys(rideModes).forEach(renderRideMode); }
+  function renderRideMode(mode) { const lower=mode.toLowerCase(),enabled=$(`ride-${lower}-enabled`).checked;[$(`ride-${lower}-style`),...rideStats.flatMap(stat=>[$(`ride-${lower}-${stat.toLowerCase()}-min`),$(`ride-${lower}-${stat.toLowerCase()}-max`)]),$(`ride-${lower}-sounds`)].forEach(input=>input.disabled=!enabled); }
+  function renderRideSeats() {
+    const container=$('ride-seats');container.textContent='';
+    state.rideSeats.forEach((locator,index)=>{const row=document.createElement('div');row.className='move-card inline';const input=document.createElement('input');input.value=locator;input.placeholder=`seat_${index+1}`;input.setAttribute('aria-label',`Seat ${index+1} locator`);input.style.flex='1';input.addEventListener('input',()=>{state.rideSeats[index]=input.value.trim();update()});const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Remove';remove.disabled=state.rideSeats.length===1;remove.addEventListener('click',()=>{state.rideSeats.splice(index,1);renderRideSeats();update()});row.append(input,remove);container.append(row)});
+  }
+  function applyRiding(riding) {
+    state.ridingImportNotes=[];$('rideable').checked=Boolean(riding);state.rideSeats=['seat_1'];
+    Object.keys(rideModes).forEach(mode=>{const lower=mode.toLowerCase(),config=rideModes[mode];$(`ride-${lower}-enabled`).checked=false;$(`ride-${lower}-style`).value=Object.keys(config.styles)[0];$(`ride-${lower}-sounds`).value='';rideStats.forEach(stat=>{const [minimum,maximum]=config.defaults[stat];$(`ride-${lower}-${stat.toLowerCase()}-min`).value=minimum;$(`ride-${lower}-${stat.toLowerCase()}-max`).value=maximum})});
+    $('riding-extra').value='{}';if(!riding){renderRideSeats();renderRidingVisibility();return}
+    if(Array.isArray(riding.seats)&&riding.seats.length){state.rideSeats=riding.seats.map((seat,index)=>{if(seat&&typeof seat.locator==='string'&&seat.locator.trim())return seat.locator.trim();state.ridingImportNotes.push(`Seat ${index+1} used offsets instead of a locator and was converted to seat_${index+1}.`);return `seat_${index+1}`})}
+    const behaviours=riding.behaviours&&typeof riding.behaviours==='object'?riding.behaviours:{};
+    Object.keys(rideModes).forEach(mode=>{const behaviour=behaviours[mode];if(!behaviour)return;const lower=mode.toLowerCase(),style=$(`ride-${lower}-style`);$(`ride-${lower}-enabled`).checked=true;if(behaviour.key&&!Array.from(style.options).some(option=>option.value===behaviour.key)){const option=document.createElement('option');option.value=behaviour.key;option.textContent=`Custom: ${behaviour.key}`;style.append(option)}if(behaviour.key)style.value=behaviour.key;$(`ride-${lower}-sounds`).value=Array.isArray(behaviour.rideSounds)?behaviour.rideSounds.join(', '):'';rideStats.forEach(stat=>{const fallback=rideModes[mode].defaults[stat],range=parseRideRange(behaviour.stats?.[stat],fallback);$(`ride-${lower}-${stat.toLowerCase()}-min`).value=range[0];$(`ride-${lower}-${stat.toLowerCase()}-max`).value=range[1]})});
+    const extra=Object.fromEntries(Object.entries(riding).filter(([key])=>!['seats','behaviours'].includes(key)));if(Object.keys(extra).length)$('riding-extra').value=JSON.stringify(extra,null,2);if(riding.behaviour)state.ridingImportNotes.push('This file also contained the older singular behaviour format; it remains in Advanced riding properties.');renderRideSeats();renderRidingVisibility();
+  }
+  function parseRideRange(value,fallback) { if(typeof value==='string'&&/^\d+(?:-\d+)?$/.test(value.trim())){const parts=value.trim().split('-').map(Number);return parts.length===1?[parts[0],parts[0]]:parts}if(typeof value==='number')return[value,value];return fallback; }
+  function buildRiding(errors,warnings) {
+    if(!$('rideable').checked)return null;const locators=state.rideSeats.map(value=>value.trim()).filter(Boolean);if(!locators.length)errors.push('A rideable Digimon needs at least one seat locator.');if(new Set(locators).size!==locators.length)errors.push('Seat locator names must be unique.');locators.forEach(locator=>{if(!/^[a-zA-Z0-9_.:-]+$/.test(locator))errors.push(`Seat locator “${locator}” contains unsupported characters.`)});
+    const behaviours={};Object.keys(rideModes).forEach(mode=>{const lower=mode.toLowerCase();if(!$(`ride-${lower}-enabled`).checked)return;const stats={};rideStats.forEach(stat=>{const minimum=Math.floor(number(`ride-${lower}-${stat.toLowerCase()}-min`)),maximum=Math.floor(number(`ride-${lower}-${stat.toLowerCase()}-max`));if(minimum<0||maximum>100||minimum>maximum)errors.push(`${rideModes[mode].label} ${stat.toLowerCase()} must be an ordered range from 0 to 100.`);stats[stat]=`${minimum}-${maximum}`});behaviours[mode]={key:$(`ride-${lower}-style`).value,rideSounds:$(`ride-${lower}-sounds`).value.split(',').map(value=>value.trim()).filter(Boolean),stats}});if(!Object.keys(behaviours).length)errors.push('A rideable Digimon needs at least one movement style.');state.ridingImportNotes.forEach(note=>warnings.push(note));const extra=parseJsonField('riding-extra',{},errors,'Advanced riding properties');if(extra==null||typeof extra!=='object'||Array.isArray(extra))errors.push('Advanced riding properties must be a JSON object.');return{...(extra&&typeof extra==='object'&&!Array.isArray(extra)?extra:{}),seats:locators.map(locator=>({locator})),behaviours};
+  }
+
+  function abilityId(value) { const clean=String(value||'').trim().replace(/^h:/i,''); return catalog.abilities[toId(clean)]?.id||abilityByName.get(clean.toLowerCase())||toId(clean); }
+  function selectedAbilities() { return [$('ability-1').value,$('ability-2').value,$('ability-hidden').value].map(abilityId).filter(Boolean); }
+  function matchRule(move,match) {
+    if(match.flag&&!move.flags.includes(match.flag))return false;
+    if(match.maximumPower!=null&&move.power>match.maximumPower)return false;
+    if(match.minimumPower!=null&&move.power<match.minimumPower)return false;
+    if(match.categories&&!match.categories.includes(move.category))return false;
+    if(match.types&&!match.types.includes(move.type))return false;
+    if(match.hasSecondaryEffect!=null&&move.hasSecondaryEffect!==match.hasSecondaryEffect)return false;
+    if(match.hasRecoil&&!move.recoil)return false;
+    if(match.isMultihit&&!move.multihit)return false;
+    if(match.accuracyBelow!=null&&(move.accuracy===true||move.accuracy<=0||move.accuracy>=match.accuracyBelow))return false;
+    if(match.minimumCritRatio!=null&&move.critRatio<match.minimumCritRatio)return false;
+    if(match.moveIds&&!match.moveIds.includes(move.id))return false;
+    if(match.speciesType&&![ $('primary-type').value,$('secondary-type').value ].includes(move.type))return false;
+    return true;
+  }
+  function interactions(move) { const selected=new Set(selectedAbilities()); return rules.filter(rule=>selected.has(rule.ability)&&matchRule(move,rule.match)).map(rule=>({...rule,abilityName:catalog.abilities[rule.ability]?.name||rule.ability})); }
+  function interactionBadges(move) { const fragment=document.createDocumentFragment(); interactions(move).forEach(hit=>{const badge=document.createElement('span');badge.className=`badge ${hit.kind}`;badge.textContent=`◆ ${hit.abilityName}`;badge.title=hit.message;fragment.append(badge)}); return fragment; }
+
+  function renderAbilities() {
+    const container=$('ability-details');container.textContent='';const selected=selectedAbilities();
+    selected.forEach(id=>{const ability=catalog.abilities[id],card=document.createElement('div');card.className='ability-card';const title=document.createElement('strong');title.textContent=ability?.name||id;card.append(title);const count=state.moves.filter(entry=>interactions(catalog.moves[entry.id]||entry.move).some(hit=>hit.ability===id)).length;const info=document.createElement('div');info.className='help';info.textContent=`${ability?.description||'Custom or unrecognized ability.'} ${count?`Affects ${count} selected move${count===1?'':'s'}.`:''}`;card.append(info);container.append(card)});
+  }
+  function renderCatalog() {
+    const query=$('move-search').value.trim().toLowerCase(),type=$('move-type-filter').value,category=$('move-category-filter').value,standardOnly=$('standard-only').checked;
+    const matches=Object.values(catalog.moves).filter(move=>(!standardOnly||!move.isNonstandard)&&(!type||move.type===type)&&(!category||move.category===category)&&(!query||`${move.name} ${move.id} ${move.description} ${move.flags.join(' ')}`.toLowerCase().includes(query)));
+    $('move-count').textContent=`${matches.length} matching move${matches.length===1?'':'s'}${matches.length>100?'; showing the first 100':''}.`;
+    const container=$('move-catalog');container.textContent='';matches.slice(0,100).forEach(move=>{const card=document.createElement('div');card.className='move-card';const head=document.createElement('div');head.className='move-head';const title=document.createElement('div');title.innerHTML=`<span class="move-name"></span><div class="help"></div>`;title.querySelector('.move-name').textContent=move.name;title.querySelector('.help').textContent=move.id;const add=document.createElement('button');add.type='button';add.textContent=state.moves.some(item=>item.id===move.id)?'Added':'Add';add.disabled=state.moves.some(item=>item.id===move.id);add.addEventListener('click',()=>addMove(move.id));head.append(title,add);card.append(head);const meta=document.createElement('div');meta.className='move-meta';[move.type,move.category,move.power?`${move.power} power`:'Status',move.accuracy===true?'Always hits':`${move.accuracy}% accuracy`,`${move.pp} PP`,...(move.custom?['Custom']:[])].forEach(value=>{const badge=document.createElement('span');badge.className='badge';badge.textContent=value;meta.append(badge)});meta.append(interactionBadges(move));card.append(meta);if(move.description){const desc=document.createElement('div');desc.className='description';desc.textContent=move.description;card.append(desc)}container.append(card)});
+  }
+  function sortMoves() { if(!$('auto-sort-moves')?.checked)return;const methodOrder={level:0,tm:1,tutor:2,egg:3};state.moves.sort((a,b)=>(methodOrder[a.method]??99)-(methodOrder[b.method]??99)||(a.method==='level'&&b.method==='level'?(Number(a.level)||1)-(Number(b.level)||1):0)); }
+  function addMove(id) { if(state.moves.some(move=>move.id===id))return;state.moves.push({id,method:'level',level:1});sortMoves();renderMoves();renderCatalog();renderAbilities();update(); }
+  function renderMoves() {
+    const container=$('selected-moves');container.textContent='';if(!state.moves.length){const empty=document.createElement('div');empty.className='status';empty.textContent='No moves selected.';container.append(empty)}
+    state.moves.forEach((entry,index)=>{const move=catalog.moves[entry.id]||entry.move||{id:entry.id,name:entry.id,flags:[],category:'Status',type:'Normal',power:0,accuracy:0,critRatio:1};const row=document.createElement('div');row.className='selected-row';const title=document.createElement('div');title.className='move-title';title.innerHTML='<div class="move-name"></div><div class="help"></div>';title.querySelector('.move-name').textContent=move.name;title.querySelector('.help').textContent=`${move.type} · ${move.category}${move.power?` · ${move.power} power`:''}`;const method=document.createElement('select');['level','tm','tutor','egg'].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value==='level'?'Level up':value.toUpperCase();method.append(option)});method.value=entry.method;method.addEventListener('input',()=>{entry.method=method.value;level.style.display=entry.method==='level'?'block':'none';sortMoves();renderMoves();update()});const level=document.createElement('input');level.type='number';level.min='1';level.step='1';level.value=entry.level||1;level.style.display=entry.method==='level'?'block':'none';level.title='Learn level';level.addEventListener('input',()=>{entry.level=Math.max(1,Number(level.value)||1);update()});level.addEventListener('change',()=>{sortMoves();renderMoves();update()});const controls=document.createElement('div');controls.className='inline';const automatic=$('auto-sort-moves').checked;const up=document.createElement('button');up.type='button';up.textContent='↑';up.title=automatic?'Turn off automatic ordering to move entries manually.':'Move up';up.disabled=automatic||index===0;up.addEventListener('click',()=>reorder(index,-1));const down=document.createElement('button');down.type='button';down.textContent='↓';down.title=automatic?'Turn off automatic ordering to move entries manually.':'Move down';down.disabled=automatic||index===state.moves.length-1;down.addEventListener('click',()=>reorder(index,1));const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='×';remove.title='Remove';remove.addEventListener('click',()=>{state.moves.splice(index,1);renderMoves();renderCatalog();renderAbilities();update()});controls.append(up,down,remove);row.append(title,method,level,controls);const hits=document.createElement('div');hits.className='interaction-list';const found=interactions(move);if(found.length)hits.append(interactionBadges(move));else{const none=document.createElement('span');none.className='help';none.textContent='No catalogued interaction with the selected abilities.';hits.append(none)}found.forEach(hit=>{const explanation=document.createElement('span');explanation.className='help';explanation.textContent=hit.message;hits.append(explanation)});row.append(hits);container.append(row)});
+    renderAbilities();
+  }
+  function reorder(index,delta){const target=index+delta;if(target<0||target>=state.moves.length)return;[state.moves[index],state.moves[target]]=[state.moves[target],state.moves[index]];renderMoves();update()}
+
+  async function importFile(event,kind) { const file=event.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());kind==='calculator'?applyCalculator(data):applySpecies(data);$('import-status').className='status good';$('import-status').textContent=`Imported ${file.name}.`;renderMoves();renderCatalog();renderAbilities();update()}catch(error){$('import-status').className='status bad';$('import-status').textContent=`Could not import ${file.name}: ${error.message}`}}
+  function applyCalculator(data) { if(!data.pokemonStats)throw new Error('This file does not contain pokemonStats.');$('species-name').value=data.name||'Digimon';$('species-id').value=toResourceId(data.name||'digimon');const stage=Object.keys(stageLabels).find(label=>label.toLowerCase()===String(data.stage||'').toLowerCase());if(stage)$('stage').value=stage;statDefs.forEach(([key])=>{$(`stat-${key}`).value=Number(data.pokemonStats[key])||1});state.statSource=data.budget?.method||'Calculator';$('stat-source').textContent='Calculator'; }
+  function applySpecies(data) { $('implemented').checked=data.implemented!==false;$('dex-number').value=data.nationalPokedexNumber||10000;$('species-name').value=data.name||'Digimon';const pokedexKey=String(data.pokedex?.[0]||'').match(/^cobblemon\.species\.([^.]+)\.desc$/);$('species-id').value=pokedexKey?.[1]||toResourceId(data.name||'digimon');$('primary-type').value=capitalize(data.primaryType||'Normal');$('secondary-type').value=capitalize(data.secondaryType||'');$('male-ratio').value=data.maleRatio??0.5;$('height').value=data.height??10;$('weight').value=data.weight??100;$('base-scale').value=data.baseScale??1;$('hitbox-width').value=data.hitbox?.width??.8;$('hitbox-height').value=data.hitbox?.height??1.4;const stage=Object.keys(stageLabels).find(label=>(data.labels||[]).includes(stageLabels[label]));if(stage)$('stage').value=stage;statDefs.forEach(([key])=>{$(`stat-${key}`).value=data.baseStats?.[key]??50});const normal=(data.abilities||[]).filter(value=>!String(value).startsWith('h:')),hidden=(data.abilities||[]).find(value=>String(value).startsWith('h:'));$('ability-1').value=normal[0]||'';$('ability-2').value=normal[1]||'';$('ability-hidden').value=hidden?hidden.slice(2):'';$('egg-groups').value=(data.eggGroups||[]).join(', ');$('experience').value=data.baseExperienceYield??60;$('experience-group').value=data.experienceGroup||'slow';$('catch-rate').value=data.catchRate??45;$('egg-cycles').value=data.eggCycles??20;$('friendship').value=data.baseFriendship??50;statDefs.forEach(([key])=>{$(`ev-${key}`).value=data.evYield?.[key]??0});$('evolutions').value=JSON.stringify(data.evolutions||[],null,2);applyRiding(data.riding||null);state.moves=(data.moves||[]).map(value=>{const [prefix,id]=String(value).split(':');return /^\d+$/.test(prefix)?{id,method:'level',level:Number(prefix)}:{id,method:['tm','tutor','egg'].includes(prefix)?prefix:'level',level:1}}).filter(entry=>entry.id);sortMoves();state.statSource='Existing species';$('stat-source').textContent='Species'; }
+
+  function suggestEv() { const stage=$('stage').value,total=['In-Training I'].includes(stage)?0:['In-Training II','Rookie'].includes(stage)?1:stage==='Champion'?2:3;statDefs.forEach(([key])=>$(`ev-${key}`).value=0);const ranked=statDefs.map(([key])=>({key,value:number(`stat-${key}`)})).sort((a,b)=>b.value-a.value);for(let i=0;i<total;i++)$(`ev-${ranked[Math.min(i,ranked.length-1)].key}`).value=Number($(`ev-${ranked[Math.min(i,ranked.length-1)].key}`).value)+1;update(); }
+  function weightMovePower(weightKg) { return weightKg>=200?120:weightKg>=100?100:weightKg>=50?80:weightKg>=25?60:weightKg>=10?40:20; }
+  function formatKg(value) { return `${Number(value.toFixed(2))} kg`; }
+  function renderWeightPreview() {
+    const weightHg=Math.max(0,number('weight')),weightKg=weightHg/10,power=weightMovePower(weightKg),container=$('weight-preview');
+    const limits=[
+      [`Up to ${formatKg(weightKg/5)}`,120],
+      [`Over ${formatKg(weightKg/5)} to ${formatKg(weightKg/4)}`,100],
+      [`Over ${formatKg(weightKg/4)} to ${formatKg(weightKg/3)}`,80],
+      [`Over ${formatKg(weightKg/3)} to ${formatKg(weightKg/2)}`,60],
+      [`Over ${formatKg(weightKg/2)}`,40]
+    ];
+    container.innerHTML='<div class="inline" style="justify-content:space-between"><strong>Weight-based move effects</strong><span class="current-weight"></span></div><div class="help">Cobblemon stores weight in hectograms: 10 in the species file equals 1 kg.</div><div class="summary-cards" style="margin-top:9px"><div class="summary-card"><span class="help">Low Kick / Grass Knot used against this species</span><strong class="target-power"></strong></div></div><table><thead><tr><th>Target weight when this species uses Heavy Slam / Heat Crash</th><th>Power</th></tr></thead><tbody></tbody></table>';
+    container.querySelector('.current-weight').textContent=`${weightHg} hg = ${formatKg(weightKg)}`;
+    container.querySelector('.target-power').textContent=`${power} power`;
+    const body=container.querySelector('tbody');limits.forEach(([range,movePower])=>{const row=document.createElement('tr'),rangeCell=document.createElement('td'),powerCell=document.createElement('td');rangeCell.textContent=range;powerCell.textContent=movePower;row.append(rangeCell,powerCell);body.append(row)});
+  }
+  function parseJsonField(id,fallback,errors,label) { const text=$(id).value.trim();if(!text)return fallback;try{return JSON.parse(text)}catch(error){errors.push(`${label} is not valid JSON: ${error.message}`);return fallback} }
+  function build() {
+    const errors=[],warnings=[],name=$('species-name').value.trim(),resource=resourceId(),primary=$('primary-type').value.toLowerCase(),secondary=$('secondary-type').value.toLowerCase();if(!name)errors.push('Species name is required.');if(!resource)errors.push('Resource ID is required.');if(!/^[a-z0-9_]+$/.test(resource))errors.push('Resource ID may contain only lowercase letters, numbers, and underscores.');if(number('dex-number')<1)errors.push('Pokédex number must be at least 1.');if(primary&&primary===secondary)warnings.push('Primary and secondary types are identical.');const baseStats=Object.fromEntries(statDefs.map(([key])=>[key,Math.floor(number(`stat-${key}`))]));if(Object.values(baseStats).some(value=>value<1))errors.push('Every base stat must be at least 1.');const abilities=[];const first=abilityId($('ability-1').value),second=abilityId($('ability-2').value),hidden=abilityId($('ability-hidden').value);if(first)abilities.push(first);if(second&&second!==first)abilities.push(second);if(hidden)abilities.push(`h:${hidden}`);if(!abilities.length)warnings.push('No abilities selected.');[first,second,hidden].filter(Boolean).forEach(id=>{if(!catalog.abilities[id])warnings.push(`Ability “${id}” is not in the extracted catalogue.`)});const evolutions=parseJsonField('evolutions',[],errors,'Evolutions');if(!Array.isArray(evolutions))errors.push('Evolutions must be a JSON array.');const riding=buildRiding(errors,warnings);const moves=state.moves.map(entry=>entry.method==='level'?`${Math.max(1,Math.floor(entry.level||1))}:${entry.id}`:`${entry.method}:${entry.id}`);const duplicates=moves.filter((value,index)=>moves.indexOf(value)!==index);if(duplicates.length)warnings.push('The learnset contains an identical entry more than once.');const species={implemented:$('implemented').checked,nationalPokedexNumber:Math.floor(number('dex-number')),name,primaryType:primary,maleRatio:number('male-ratio'),height:number('height'),weight:number('weight'),pokedex:[`cobblemon.species.${resource}.desc`],labels:['digimon',stageLabels[$('stage').value]],aspects:[],abilities,eggGroups:$('egg-groups').value.split(',').map(value=>toId(value)).filter(Boolean),baseStats,evYield:Object.fromEntries(statDefs.map(([key])=>[key,Math.floor(number(`ev-${key}`))])),baseExperienceYield:Math.floor(number('experience')),experienceGroup:$('experience-group').value,catchRate:Math.floor(number('catch-rate')),eggCycles:Math.floor(number('egg-cycles')),baseFriendship:number('friendship'),baseScale:number('base-scale'),hitbox:{width:number('hitbox-width'),height:number('hitbox-height'),fixed:false},moves,evolutions:Array.isArray(evolutions)?evolutions:[]};if(secondary)species.secondaryType=secondary;if(riding&&typeof riding==='object'&&!Array.isArray(riding))species.riding=riding;return{species,errors,warnings};
+  }
+  function update() { const {species,errors,warnings}=build();state.latest=species;state.valid=!errors.length;renderWeightPreview();$('bst').textContent=Object.values(species.baseStats).reduce((a,b)=>a+b,0);$('stat-source').textContent=state.statSource==='Manual'?'Manual':state.statSource.includes('global')?'Calculator':'Imported';const list=$('validation');list.textContent='';if(!errors.length&&!warnings.length){const item=document.createElement('li');item.textContent='Species file is valid.';list.append(item)}errors.forEach(message=>{const item=document.createElement('li');item.className='error';item.textContent=message;list.append(item)});warnings.forEach(message=>{const item=document.createElement('li');item.className='warning';item.textContent=message;list.append(item)});$('download-species').disabled=Boolean(errors.length);$('preview').textContent=JSON.stringify(species,null,2); }
+  function localization() { const id=resourceId(),name=$('species-name').value.trim()||'Digimon';return{[`cobblemon.species.${id}.name`]:name,[`cobblemon.species.${id}.desc`]:$('description').value.trim()}; }
+  async function connectDesktopHelper() {
+    try { const response=await fetch('/api/status',{cache:'no-store'});if(!response.ok)throw new Error('The local save helper did not respond.');const data=await response.json();state.desktopFolder=data.folder||null;$('choose-save-folder').disabled=false;$('save-folder-status').className=state.desktopFolder?'status good':'status';$('save-folder-status').textContent=state.desktopFolder?`Saving files directly to “${state.desktopFolder}”.`:'Desktop saving is ready. Choose a folder for your species files.';$('clear-save-folder').hidden=!state.desktopFolder;if(data.catalogRefresh?.error){$('catalog-status').className='status warn';$('catalog-status').textContent+=` Custom WIP content could not be refreshed: ${data.catalogRefresh.error}`} }
+    catch(error) { state.desktopMode=false;$('save-folder-status').className='status bad';$('save-folder-status').textContent=`The desktop save helper is unavailable: ${error.message}`;if(!('showDirectoryPicker' in window))$('choose-save-folder').disabled=true; }
+  }
+  async function desktopPost(endpoint,body) { const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)}),data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||`Save helper error ${response.status}`);return data; }
+  async function chooseSaveFolder() {
+    try { if(state.desktopMode){const data=await desktopPost('/api/choose-folder');if(data.cancelled)return;state.desktopFolder=data.folder;$('save-folder-status').className='status good';$('save-folder-status').textContent=`Saving files directly to “${state.desktopFolder}”.`;$('clear-save-folder').hidden=false;return}state.saveDirectory=await window.showDirectoryPicker({mode:'readwrite'});$('save-folder-status').className='status good';$('save-folder-status').textContent=`Saving files directly to “${state.saveDirectory.name}”.`;$('clear-save-folder').hidden=false; }
+    catch(error) { if(error.name!=='AbortError'){$('save-folder-status').className='status bad';$('save-folder-status').textContent=`Could not use that folder: ${error.message}`} }
+  }
+  async function clearSaveFolder() { try{if(state.desktopMode)await desktopPost('/api/clear-folder');state.saveDirectory=null;state.desktopFolder=null;$('clear-save-folder').hidden=true;$('save-folder-status').className='status';$('save-folder-status').textContent=state.desktopMode?'Desktop saving is ready. Choose a folder for your species files.':"No save folder selected. Files will use your browser's Downloads folder."}catch(error){$('save-folder-status').className='status bad';$('save-folder-status').textContent=`Could not clear the save folder: ${error.message}`} }
+  async function saveJson(filename,data) {
+    if(!data)return;const contents=`${JSON.stringify(data,null,2)}\n`;
+    if(state.desktopMode&&state.desktopFolder){try{await desktopPost('/api/save',{filename,contents});$('save-folder-status').className='status good';$('save-folder-status').textContent=`Saved ${filename} to “${state.desktopFolder}”.`;return}catch(error){$('save-folder-status').className='status bad';$('save-folder-status').textContent=`Could not save ${filename}: ${error.message}`;return}}
+    if(state.saveDirectory){try{const file=await state.saveDirectory.getFileHandle(filename,{create:true}),writer=await file.createWritable();await writer.write(contents);await writer.close();$('save-folder-status').className='status good';$('save-folder-status').textContent=`Saved ${filename} to “${state.saveDirectory.name}”.`;return}catch(error){$('save-folder-status').className='status bad';$('save-folder-status').textContent=`Could not save ${filename}: ${error.message}. Choose the folder again or use Downloads.`;return}}
+    const blob=new Blob([contents],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;link.click();URL.revokeObjectURL(url);
+  }
+  function reset() { location.reload(); }
+  function capitalize(value) { return value?value.charAt(0).toUpperCase()+value.slice(1).toLowerCase():''; }
+  function toResourceId(value) { return String(value||'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''); }
+  function resourceId() { return String($('species-id').value||'').trim().toLowerCase(); }
+  function fileStem(value) { return String(value||'').trim().replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  setup();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('../service-worker.js',{scope:'../'}).catch(()=>{}));
+</script>
+</body>
+</html>
